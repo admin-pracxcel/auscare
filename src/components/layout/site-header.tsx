@@ -3,10 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { Logo } from "@/components/primitives/logo";
 import { Button } from "@/components/primitives/button";
-import { primaryNav, site } from "@/lib/site";
+import { primaryNav, site, type NavItem } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
@@ -29,7 +29,6 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  // "Over hero" — transparent header with light text — only on home, only near the top
   const overHero = isHome && !scrolled && !open;
 
   return (
@@ -48,22 +47,7 @@ export function SiteHeader() {
 
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-8">
           {primaryNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={cn(
-                "group relative text-[0.92rem] transition-colors",
-                overHero
-                  ? "text-paper/85 hover:text-paper"
-                  : "text-ink-2 hover:text-ink",
-              )}
-            >
-              <span>{item.label}</span>
-              <span
-                aria-hidden
-                className="absolute -bottom-1 left-0 h-px w-0 bg-dawn transition-all duration-300 group-hover:w-full"
-              />
-            </Link>
+            <DesktopNavItem key={item.href} item={item} overHero={overHero} />
           ))}
         </nav>
 
@@ -113,21 +97,17 @@ export function SiteHeader() {
             : "opacity-0 -translate-y-2 pointer-events-none",
         )}
       >
-        <div className="flex h-full flex-col px-6 pt-8 pb-24">
+        <div className="flex h-full flex-col px-6 pt-8 pb-24 overflow-y-auto">
           <nav className="flex flex-col divide-y divide-rule/60">
             {primaryNav.map((item) => (
-              <Link
+              <MobileNavItem
                 key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="flex items-center justify-between py-5 text-lg text-ink"
-              >
-                <span>{item.label}</span>
-                <span className="text-dawn text-sm">→</span>
-              </Link>
+                item={item}
+                onNavigate={() => setOpen(false)}
+              />
             ))}
           </nav>
-          <div className="mt-auto flex flex-col gap-3">
+          <div className="mt-auto flex flex-col gap-3 pt-8">
             <Button href={site.bookingUrl} size="lg" showArrow>
               Book an appointment
             </Button>
@@ -138,5 +118,152 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
+  );
+}
+
+function MobileNavItem({
+  item,
+  onNavigate,
+}: {
+  item: NavItem;
+  onNavigate: () => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const hasChildren = !!item.children?.length;
+
+  return (
+    <div>
+      <div className="flex items-center">
+        <Link
+          href={item.href}
+          onClick={onNavigate}
+          className="flex-1 py-5 text-lg text-ink"
+        >
+          {item.label}
+        </Link>
+        {hasChildren && (
+          <button
+            type="button"
+            aria-label={`${expanded ? "Collapse" : "Expand"} ${item.label} submenu`}
+            aria-expanded={expanded}
+            onClick={() => setExpanded((v) => !v)}
+            className="ml-2 inline-flex h-11 w-11 items-center justify-center text-ink-2"
+          >
+            <ChevronDown
+              className={cn(
+                "h-5 w-5 transition-transform duration-300",
+                expanded && "rotate-180",
+              )}
+              strokeWidth={1.75}
+              aria-hidden
+            />
+          </button>
+        )}
+      </div>
+      {hasChildren && (
+        <div
+          className={cn(
+            "grid overflow-hidden transition-all duration-300",
+            expanded
+              ? "grid-rows-[1fr] opacity-100 pb-5"
+              : "grid-rows-[0fr] opacity-0",
+          )}
+        >
+          <ul className="min-h-0 space-y-4 pl-4">
+            {item.children!.map((child) => (
+              <li key={child.href}>
+                <Link
+                  href={child.href}
+                  onClick={onNavigate}
+                  className="block text-base text-ink-2 hover:text-ink"
+                >
+                  {child.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DesktopNavItem({
+  item,
+  overHero,
+}: {
+  item: NavItem;
+  overHero: boolean;
+}) {
+  const [openMenu, setOpenMenu] = useState(false);
+  const hasChildren = !!item.children?.length;
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => hasChildren && setOpenMenu(true)}
+      onMouseLeave={() => setOpenMenu(false)}
+    >
+      <Link
+        href={item.href}
+        onFocus={() => hasChildren && setOpenMenu(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.parentElement?.contains(e.relatedTarget as Node)) {
+            setOpenMenu(false);
+          }
+        }}
+        aria-haspopup={hasChildren || undefined}
+        aria-expanded={hasChildren ? openMenu : undefined}
+        className={cn(
+          "group relative inline-flex items-center gap-1 text-[0.92rem] transition-colors",
+          overHero
+            ? "text-paper/85 hover:text-paper"
+            : "text-ink-2 hover:text-ink",
+        )}
+      >
+        <span className="relative">
+          {item.label}
+          <span
+            aria-hidden
+            className="absolute -bottom-1 left-0 h-px w-0 bg-dawn transition-all duration-300 group-hover:w-full"
+          />
+        </span>
+        {hasChildren && (
+          <ChevronDown
+            aria-hidden
+            className={cn(
+              "h-3.5 w-3.5 shrink-0 transition-transform duration-300",
+              openMenu && "rotate-180",
+            )}
+            strokeWidth={1.75}
+          />
+        )}
+      </Link>
+
+      {hasChildren && (
+        <div
+          className={cn(
+            "absolute left-1/2 top-full -translate-x-1/2 pt-3 transition-all duration-200",
+            openMenu
+              ? "opacity-100 translate-y-0 pointer-events-auto"
+              : "opacity-0 -translate-y-1 pointer-events-none",
+          )}
+        >
+          <ul className="min-w-[200px] rounded-2xl border border-rule/60 bg-paper p-2 shadow-[0_18px_50px_-24px_rgba(10,29,58,0.35)]">
+            {item.children!.map((child) => (
+              <li key={child.href}>
+                <Link
+                  href={child.href}
+                  onClick={() => setOpenMenu(false)}
+                  className="block rounded-xl px-4 py-3 text-[0.92rem] text-ink-2 transition-colors hover:bg-mist hover:text-ink"
+                >
+                  {child.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   );
 }

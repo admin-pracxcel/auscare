@@ -15,11 +15,20 @@ export const site = {
     "AusCare Psychology acknowledges the Traditional Owners of the land on which we work, the Bunurong people of the Kulin Nation, and pays our respects to Elders past and present.",
 } as const;
 
-export const primaryNav = [
-  { label: "About", href: "/about/" },
-  { label: "Psychologists", href: "/psychologists/" },
+export type NavItem = {
+  label: string;
+  href: string;
+  children?: readonly NavItem[];
+};
+
+export const primaryNav: readonly NavItem[] = [
+  {
+    label: "About",
+    href: "/about/",
+    children: [{ label: "Psychologists", href: "/psychologists/" }],
+  },
   { label: "Services", href: "/services/" },
   { label: "Assessments", href: "/assessments/" },
   { label: "Fees & Rebates", href: "/medicare-ndis-rebates/" },
   { label: "Contact", href: "/contact/" },
-] as const;
+];
