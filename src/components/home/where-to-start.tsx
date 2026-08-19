@@ -6,37 +6,37 @@ import { ArrowUpRight } from "lucide-react";
 
 const starts = [
   {
-    title: "Anxiety & worry",
-    body: "Help for constant worry, panic and social anxiety.",
+    title: "Anxiety therapy",
+    body: "Help for worry, panic, social anxiety and constant tension.",
     href: "/services/anxiety-therapy/",
     image: "/images/concern-anxiety.jpg",
   },
   {
-    title: "Depression & low mood",
-    body: "Support when things have felt heavy or flat.",
+    title: "Depression counselling",
+    body: "Support for low mood, loss of motivation and heaviness.",
     href: "/services/depression-counselling/",
     image: "/images/concern-depression.jpg",
   },
   {
-    title: "Trauma & EMDR",
-    body: "Gentle work for the effects of difficult experiences.",
+    title: "Trauma therapy & EMDR",
+    body: "Focused, gentle work for the effects of difficult or frightening experiences.",
     href: "/services/trauma-therapy/",
     image: "/images/concern-trauma.jpg",
   },
   {
-    title: "ADHD assessment",
-    body: "Clarity on focus, attention and organisation.",
-    href: "/assessments/adhd-assessment/",
-    image: "/images/concern-adhd.jpg",
-  },
-  {
     title: "Counselling",
-    body: "A space to talk through stress, change and grief.",
+    body: "A supportive space for life stress, change, grief and the things that are hard to say out loud.",
     href: "/services/counselling/",
     image: "/images/concern-counselling.jpg",
   },
   {
-    title: "Telehealth",
+    title: "Couples counselling",
+    body: "Help for communication, connection and navigating conflict together.",
+    href: "/services/couples-counselling/",
+    image: "/images/concern-couples.jpg",
+  },
+  {
+    title: "Telehealth psychology",
     body: "The same care, from wherever you are in Victoria.",
     href: "/services/telehealth-psychology/",
     image: "/images/concern-telehealth.jpg",

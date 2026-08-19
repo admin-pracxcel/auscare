@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Phone, ChevronDown } from "lucide-react";
+import { Menu, X, Phone, ChevronDown, ChevronRight } from "lucide-react";
 import { Logo } from "@/components/primitives/logo";
 import { Button } from "@/components/primitives/button";
 import { primaryNav, site, type NavItem } from "@/lib/site";
@@ -172,12 +172,73 @@ function MobileNavItem({
           <ul className="min-h-0 space-y-4 pl-4">
             {item.children!.map((child) => (
               <li key={child.href}>
+                <MobileSubItem item={child} onNavigate={onNavigate} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MobileSubItem({
+  item,
+  onNavigate,
+}: {
+  item: NavItem;
+  onNavigate: () => void;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const hasChildren = !!item.children?.length;
+
+  return (
+    <div>
+      <div className="flex items-center">
+        <Link
+          href={item.href}
+          onClick={onNavigate}
+          className="flex-1 text-base text-ink-2 hover:text-ink"
+        >
+          {item.label}
+        </Link>
+        {hasChildren && (
+          <button
+            type="button"
+            aria-label={`${expanded ? "Collapse" : "Expand"} ${item.label} submenu`}
+            aria-expanded={expanded}
+            onClick={() => setExpanded((v) => !v)}
+            className="ml-2 inline-flex h-8 w-8 items-center justify-center text-ink-3"
+          >
+            <ChevronDown
+              className={cn(
+                "h-4 w-4 transition-transform duration-300",
+                expanded && "rotate-180",
+              )}
+              strokeWidth={1.75}
+              aria-hidden
+            />
+          </button>
+        )}
+      </div>
+      {hasChildren && (
+        <div
+          className={cn(
+            "grid overflow-hidden transition-all duration-300",
+            expanded
+              ? "grid-rows-[1fr] opacity-100 pt-3 pb-1"
+              : "grid-rows-[0fr] opacity-0",
+          )}
+        >
+          <ul className="min-h-0 space-y-3 pl-4">
+            {item.children!.map((grand) => (
+              <li key={grand.href}>
                 <Link
-                  href={child.href}
+                  href={grand.href}
                   onClick={onNavigate}
-                  className="block text-base text-ink-2 hover:text-ink"
+                  className="block text-[0.95rem] text-ink-3 hover:text-ink"
                 >
-                  {child.label}
+                  {grand.label}
                 </Link>
               </li>
             ))}
@@ -249,21 +310,64 @@ function DesktopNavItem({
               : "opacity-0 -translate-y-1 pointer-events-none",
           )}
         >
-          <ul className="min-w-[200px] rounded-2xl border border-rule/60 bg-paper p-2 shadow-[0_18px_50px_-24px_rgba(10,29,58,0.35)]">
+          <ul className="min-w-[220px] rounded-2xl border border-rule/60 bg-paper p-2 shadow-[0_18px_50px_-24px_rgba(10,29,58,0.35)]">
             {item.children!.map((child) => (
-              <li key={child.href}>
+              <DesktopSubItem
+                key={child.href}
+                item={child}
+                onNavigate={() => setOpenMenu(false)}
+              />
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DesktopSubItem({
+  item,
+  onNavigate,
+}: {
+  item: NavItem;
+  onNavigate: () => void;
+}) {
+  const hasGrand = !!item.children?.length;
+
+  return (
+    <li className="group/sub relative">
+      <Link
+        href={item.href}
+        onClick={onNavigate}
+        className="flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-[0.92rem] text-ink-2 transition-colors group-hover/sub:bg-mist hover:text-ink"
+      >
+        <span>{item.label}</span>
+        {hasGrand && (
+          <ChevronRight
+            aria-hidden
+            className="h-3.5 w-3.5 shrink-0 text-ink-3"
+            strokeWidth={1.75}
+          />
+        )}
+      </Link>
+
+      {hasGrand && (
+        <div className="absolute left-full top-0 hidden pl-2 group-hover/sub:block group-focus-within/sub:block">
+          <ul className="min-w-[200px] rounded-2xl border border-rule/60 bg-paper p-2 shadow-[0_18px_50px_-24px_rgba(10,29,58,0.35)]">
+            {item.children!.map((grand) => (
+              <li key={grand.href}>
                 <Link
-                  href={child.href}
-                  onClick={() => setOpenMenu(false)}
+                  href={grand.href}
+                  onClick={onNavigate}
                   className="block rounded-xl px-4 py-3 text-[0.92rem] text-ink-2 transition-colors hover:bg-mist hover:text-ink"
                 >
-                  {child.label}
+                  {grand.label}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
       )}
-    </div>
+    </li>
   );
 }

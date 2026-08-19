@@ -1,0 +1,106 @@
+import Link from "next/link";
+import { Container } from "@/components/primitives/container";
+import { Section } from "@/components/primitives/section";
+import { Button } from "@/components/primitives/button";
+import { Horizon } from "@/components/primitives/horizon";
+import {
+  ShieldCheck,
+  HeartHandshake,
+  KeyRound,
+  ArrowUpRight,
+  type LucideIcon,
+} from "lucide-react";
+
+type Way = {
+  label: string;
+  href: string;
+  Icon: LucideIcon;
+  accent: "sky" | "dawn" | "ink";
+};
+
+const ways: Way[] = [
+  {
+    label: "Medicare, with a Mental Health Care Plan from your GP",
+    href: "/medicare-mental-health-care-plan/",
+    Icon: ShieldCheck,
+    accent: "sky",
+  },
+  {
+    label: "NDIS, for participants whose plan includes psychology",
+    href: "/ndis-psychology/",
+    Icon: HeartHandshake,
+    accent: "dawn",
+  },
+  {
+    label: "Private, with no referral needed",
+    href: "/medicare-ndis-rebates/",
+    Icon: KeyRound,
+    accent: "ink",
+  },
+];
+
+const badgeStyles = {
+  sky: "bg-sky-soft text-sky-deep",
+  dawn: "bg-dawn-soft text-dawn",
+  ink: "bg-ink text-paper",
+};
+
+export function FundingWays() {
+  return (
+    <Section
+      tone="mist"
+      className="relative overflow-hidden py-24 md:py-32"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-1/2"
+        style={{
+          background:
+            "radial-gradient(50% 100% at 50% 0%, rgba(255,147,87,0.14) 0%, rgba(83,153,254,0.06) 60%, transparent 100%)",
+        }}
+      />
+
+      <Container size="wide" className="relative">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="reveal display-lg text-ink text-balance">
+            Ways to fund{" "}
+            <span className="serif-italic text-sky-deep">your care.</span>
+          </h2>
+          <Horizon tone="dawn" className="reveal mx-auto mt-8 w-16" />
+        </div>
+
+        <ul className="reveal mx-auto mt-12 grid max-w-3xl gap-3">
+          {ways.map(({ label, href, Icon, accent }) => (
+            <li key={label}>
+              <Link
+                href={href}
+                className="group flex items-center justify-between gap-4 rounded-full border border-rule/70 bg-paper px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_-18px_rgba(10,29,58,0.30)]"
+              >
+                <span className="flex items-center gap-3">
+                  <span
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-full ${badgeStyles[accent]}`}
+                  >
+                    <Icon className="h-4 w-4" strokeWidth={1.7} aria-hidden />
+                  </span>
+                  <span className="text-[0.98rem] text-ink">
+                    {label}
+                  </span>
+                </span>
+                <ArrowUpRight
+                  className="h-4 w-4 text-ink-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.75}
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <div className="reveal mt-10 flex justify-center">
+          <Button href="/medicare-ndis-rebates/" size="lg" showArrow>
+            See fees and rebates
+          </Button>
+        </div>
+      </Container>
+    </Section>
+  );
+}

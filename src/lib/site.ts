@@ -28,9 +28,16 @@ export const primaryNav: readonly NavItem[] = [
     children: [
       { label: "About the clinic", href: "/about/" },
       { label: "Psychologists", href: "/psychologists/" },
-      { label: "Adults", href: "/adult-psychology-berwick/" },
-      { label: "Teenagers", href: "/teenage-psychologist-berwick/" },
-      { label: "Children", href: "/child-psychologist-berwick/" },
+      {
+        label: "Who we help",
+        href: "/who-we-help/",
+        children: [
+          { label: "Adults", href: "/adult-psychology-berwick/" },
+          { label: "Teenagers", href: "/teenage-psychologist-berwick/" },
+          { label: "Children", href: "/child-psychologist-berwick/" },
+        ],
+      },
+      { label: "FAQs", href: "/faqs/" },
     ],
   },
   {
