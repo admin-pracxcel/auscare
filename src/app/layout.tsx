@@ -29,6 +29,16 @@ export const metadata: Metadata = {
   description:
     "Caring, evidence-based psychology in Berwick for anxiety, depression, trauma and assessments. Medicare rebates, NDIS welcome, telehealth across Victoria.",
   icons: { icon: "/favicon.png" },
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
   openGraph: {
     type: "website",
     siteName: "AusCare Psychology",
