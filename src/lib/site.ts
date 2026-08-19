@@ -25,10 +25,45 @@ export const primaryNav: readonly NavItem[] = [
   {
     label: "About",
     href: "/about/",
-    children: [{ label: "Psychologists", href: "/psychologists/" }],
+    children: [
+      { label: "About the clinic", href: "/about/" },
+      { label: "Psychologists", href: "/psychologists/" },
+      { label: "Adults", href: "/adult-psychology-berwick/" },
+      { label: "Teenagers", href: "/teenage-psychologist-berwick/" },
+      { label: "Children", href: "/child-psychologist-berwick/" },
+    ],
   },
-  { label: "Services", href: "/services/" },
-  { label: "Assessments", href: "/assessments/" },
-  { label: "Fees & Rebates", href: "/medicare-ndis-rebates/" },
+  {
+    label: "Services",
+    href: "/services/",
+    children: [
+      { label: "All services", href: "/services/" },
+      { label: "Anxiety therapy", href: "/services/anxiety-therapy/" },
+      { label: "Depression counselling", href: "/services/depression-counselling/" },
+      { label: "Trauma therapy & EMDR", href: "/services/trauma-therapy/" },
+      { label: "Counselling", href: "/services/counselling/" },
+      { label: "Couples counselling", href: "/services/couples-counselling/" },
+      { label: "Telehealth", href: "/services/telehealth-psychology/" },
+    ],
+  },
+  {
+    label: "Assessments",
+    href: "/assessments/",
+    children: [
+      { label: "All assessments", href: "/assessments/" },
+      { label: "ADHD assessment", href: "/assessments/adhd-assessment/" },
+      { label: "Autism assessment", href: "/assessments/autism-assessment/" },
+      { label: "Cognitive assessment", href: "/assessments/cognitive-assessment/" },
+    ],
+  },
+  {
+    label: "Fees & Rebates",
+    href: "/medicare-ndis-rebates/",
+    children: [
+      { label: "Fees & rebates", href: "/medicare-ndis-rebates/" },
+      { label: "Mental Health Care Plan", href: "/medicare-mental-health-care-plan/" },
+      { label: "NDIS psychology", href: "/ndis-psychology/" },
+    ],
+  },
   { label: "Contact", href: "/contact/" },
 ];

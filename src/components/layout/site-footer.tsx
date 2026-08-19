@@ -8,6 +8,7 @@ const columns = [
   {
     heading: "Services",
     links: [
+      { label: "All services", href: "/services/" },
       { label: "Anxiety therapy", href: "/services/anxiety-therapy/" },
       { label: "Depression counselling", href: "/services/depression-counselling/" },
       { label: "Trauma therapy & EMDR", href: "/services/trauma-therapy/" },
@@ -19,9 +20,20 @@ const columns = [
   {
     heading: "Assessments",
     links: [
+      { label: "All assessments", href: "/assessments/" },
       { label: "ADHD assessment", href: "/assessments/adhd-assessment/" },
       { label: "Autism assessment", href: "/assessments/autism-assessment/" },
       { label: "Cognitive assessment", href: "/assessments/cognitive-assessment/" },
+    ],
+  },
+  {
+    heading: "Who we help",
+    links: [
+      { label: "Overview", href: "/who-we-help/" },
+      { label: "Adults", href: "/adult-psychology-berwick/" },
+      { label: "Teenagers", href: "/teenage-psychologist-berwick/" },
+      { label: "Children", href: "/child-psychologist-berwick/" },
+      { label: "Locations", href: "/locations/berwick/" },
     ],
   },
   {
@@ -30,7 +42,10 @@ const columns = [
       { label: "About", href: "/about/" },
       { label: "Psychologists", href: "/psychologists/" },
       { label: "Fees & rebates", href: "/medicare-ndis-rebates/" },
+      { label: "Mental Health Care Plan", href: "/medicare-mental-health-care-plan/" },
+      { label: "NDIS psychology", href: "/ndis-psychology/" },
       { label: "For GPs", href: "/for-gps/" },
+      { label: "Resources", href: "/resources/" },
       { label: "FAQs", href: "/faqs/" },
       { label: "Contact", href: "/contact/" },
     ],
@@ -42,7 +57,7 @@ export function SiteFooter() {
     <footer className="bg-ink text-paper">
       <Container size="wide" className="pt-20 pb-8">
         {/* Top band */}
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr] lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[1fr_2.4fr] lg:gap-16">
           <div>
             <Logo variant="light" className="mb-6" />
             <p className="max-w-sm text-[0.95rem] leading-relaxed text-paper/70">
@@ -76,7 +91,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
             {columns.map((col) => (
               <div key={col.heading}>
                 <h4 className="mb-5 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-paper/50">

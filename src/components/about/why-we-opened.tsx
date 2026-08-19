@@ -32,13 +32,6 @@ export function WhyWeOpened() {
 
         {/* Big italic pull-quote */}
         <figure className="reveal relative mx-auto mt-14 max-w-4xl text-center">
-          {/* Oversized decorative quotation mark */}
-          <span
-            aria-hidden
-            className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 serif-italic text-[8rem] md:text-[12rem] leading-none text-dawn/15 select-none"
-          >
-            &ldquo;
-          </span>
           <blockquote className="relative serif-italic text-[1.8rem] md:text-[2.4rem] leading-[1.2] text-ink text-balance">
             Quality psychology appointments can still be hard to come by when
             you need them. We set out to change that.
