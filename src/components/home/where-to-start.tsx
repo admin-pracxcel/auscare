@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
-import { Eyebrow } from "@/components/primitives/eyebrow";
 import {
   Waves,
   CloudDrizzle,
@@ -57,16 +56,16 @@ export function WhereToStart() {
       <Container size="wide">
         <div className="reveal grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <Eyebrow>Where to start</Eyebrow>
-            <h2 className="mt-5 display-lg text-ink">
-              Whatever brought you here, there is{" "}
-              <span className="serif-italic text-sky-deep">a place to begin.</span>
+            <h2 className="display-lg text-ink">
+              Find the right{" "}
+              <span className="serif-italic text-sky-deep">starting point.</span>
             </h2>
           </div>
           <p className="lg:col-span-6 text-[1.02rem] leading-relaxed text-ink-2 lg:pl-8">
-            Choose what fits most. If you are unsure, a short enquiry will
-            point you in the right direction — you do not need to have it all
-            figured out to start.
+            Whatever has brought you here, there is a place to begin. Choose
+            the area that fits you most below, and if you are not sure which
+            is right, that is completely normal. A short enquiry will point
+            you in the right direction.
           </p>
         </div>
 
@@ -80,10 +79,10 @@ export function WhereToStart() {
                 href={href}
                 className="relative flex h-full flex-col justify-between gap-10 p-8 md:p-10 hover:bg-mist/60 transition-colors duration-300"
               >
-                {/* Horizon stub that extends on hover */}
+                {/* Horizon appears on hover */}
                 <span
                   aria-hidden
-                  className="absolute left-0 top-0 h-px w-8 bg-dawn transition-all duration-500 group-hover:w-full"
+                  className="absolute left-0 top-0 h-px w-0 bg-dawn transition-all duration-500 group-hover:w-full"
                 />
                 <div className="flex items-start justify-between">
                   <Icon

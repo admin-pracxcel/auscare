@@ -46,9 +46,15 @@ export function Hero() {
               <Horizon tone="dawn" className="reveal mt-10" width="6rem" />
 
               <p className="reveal mt-6 max-w-xl text-[1.05rem] leading-relaxed text-ink-2">
-                Warm psychology for adults and young people in Berwick and
-                across the City of Casey, in person or by telehealth.
-                Appointments are available now, often without a long wait.
+                Finding a psychologist in Berwick you feel comfortable with
+                should be simple, especially once you have taken the hardest
+                step of deciding to reach out. AusCare Psychology is a warm,
+                welcoming clinic offering practical, evidence-based support
+                for adults and young people across anxiety, depression,
+                trauma, stress and much more. You can see us in person in
+                Berwick or by telehealth anywhere in Victoria, and because we
+                are a new clinic with genuine availability, you are unlikely
+                to wait weeks for a first appointment.
               </p>
 
               <div className="reveal mt-10 flex flex-col sm:flex-row gap-3">
@@ -60,13 +66,6 @@ export function Hero() {
                 </Button>
               </div>
 
-              <ul className="reveal mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.85rem] text-ink-2">
-                <li>No referral needed to book privately</li>
-                <li aria-hidden className="text-dawn/70">·</li>
-                <li>Medicare rebates with a care plan</li>
-                <li aria-hidden className="text-dawn/70">·</li>
-                <li>NDIS welcome</li>
-              </ul>
             </div>
 
             {/* Right: brand-signature panel with real photo */}
@@ -113,17 +112,8 @@ function HeroPanel() {
       </div>
 
       {/* Content overlay */}
-      <div className="relative flex h-full flex-col justify-between p-8 md:p-10 text-paper">
-        <div>
-          <div className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-dawn">
-            First light
-          </div>
-          <p className="mt-4 max-w-[22ch] text-[1.4rem] leading-[1.15] serif-italic">
-            A calm, welcoming psychology clinic in Berwick.
-          </p>
-        </div>
-
-        <ul className="mt-16 grid gap-3 text-[0.92rem] text-paper/90">
+      <div className="relative flex h-full flex-col justify-end p-8 md:p-10 text-paper">
+        <ul className="grid gap-3 text-[0.95rem] text-paper/90">
           <li className="flex items-start gap-3">
             <Clock className="mt-0.5 h-4 w-4 text-paper/70" strokeWidth={1.75} />
             <span>{site.hours}</span>

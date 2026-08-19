@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
-import { Eyebrow } from "@/components/primitives/eyebrow";
 import { Horizon } from "@/components/primitives/horizon";
 
 export function WhatToExpect() {
@@ -10,7 +9,7 @@ export function WhatToExpect() {
       <Container size="wide">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16 lg:items-stretch">
           {/* Image side — cinematic tall crop */}
-          <figure className="reveal relative lg:col-span-6 overflow-hidden rounded-[24px] border border-rule/60 min-h-[420px] lg:min-h-[560px]">
+          <div className="reveal relative lg:col-span-6 overflow-hidden rounded-[24px] border border-rule/60 min-h-[420px] lg:min-h-[560px]">
             <Image
               src="/images/interlude-warmth.jpg"
               alt=""
@@ -27,21 +26,11 @@ export function WhatToExpect() {
                   "linear-gradient(180deg, rgba(10,29,58,0.05) 0%, rgba(10,29,58,0.28) 100%)",
               }}
             />
-            <figcaption className="absolute left-6 right-6 bottom-6 text-paper">
-              <div className="text-[0.68rem] font-medium uppercase tracking-[0.2em] text-paper/80">
-                In-room, in Berwick
-              </div>
-              <div className="mt-2 text-[1rem] leading-snug max-w-sm">
-                A calm, private space designed to help you settle in from the
-                moment you arrive.
-              </div>
-            </figcaption>
-          </figure>
+          </div>
 
           {/* Text side */}
           <div className="reveal lg:col-span-6 lg:pl-6 lg:flex lg:flex-col lg:justify-center">
-            <Eyebrow>Your first visit</Eyebrow>
-            <h2 className="mt-5 display-lg text-ink">
+            <h2 className="display-lg text-ink">
               A conversation at{" "}
               <span className="serif-italic text-sky-deep">your pace.</span>
             </h2>

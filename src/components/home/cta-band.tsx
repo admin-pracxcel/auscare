@@ -20,24 +20,20 @@ export function CtaBand() {
       <Container size="wide" className="relative">
         <div className="reveal mx-auto max-w-3xl text-center">
           <Horizon tone="dawn" className="mx-auto w-16" />
-          <p className="mt-8 text-[0.72rem] font-medium uppercase tracking-[0.2em] text-ink-3">
-            Ready when you are
-          </p>
-          <h2 className="mt-4 display-xl text-ink">
-            Taking the first step is the{" "}
-            <span className="serif-italic text-sky-deep">hardest</span> part.
-            We&apos;ll make the rest easy.
+          <h2 className="mt-8 display-xl text-ink">
+            Ready{" "}
+            <span className="serif-italic text-sky-deep">when you are.</span>
           </h2>
-          <p className="mt-6 text-[1.02rem] leading-relaxed text-ink-2">
-            Book online in a couple of minutes, or send a short enquiry — we
-            answer within one business day, {site.hours}.
+          <p className="mt-6 text-[1.15rem] md:text-[1.25rem] leading-relaxed text-ink-2">
+            Taking the first step is the hardest part. We will make the rest
+            easy.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
             <Button href={site.bookingUrl} size="lg" showArrow>
               Book an appointment
             </Button>
-            <Button href="/contact/" variant="secondary" size="lg">
-              Send an enquiry
+            <Button href={site.phoneHref} variant="secondary" size="lg">
+              Call us Mon–Fri, 8am–6pm
             </Button>
           </div>
         </div>

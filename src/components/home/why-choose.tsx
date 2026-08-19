@@ -1,22 +1,21 @@
 import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
-import { Eyebrow } from "@/components/primitives/eyebrow";
 
 const points = [
   {
     n: "I.",
     title: "Experienced, registered psychologists",
-    body: "Every clinician is registered with the Psychology Board of Australia, and we tell you each person's areas of focus upfront.",
+    body: "Every clinician at AusCare is registered with the Psychology Board of Australia through AHPRA, and we tell you each psychologist's areas of focus upfront so you can choose with confidence.",
   },
   {
     n: "II.",
     title: "Care that continues",
-    body: "We have built a practice experienced psychologists want to stay at, so you are more likely to keep seeing the same person over time.",
+    body: "We have built a practice that experienced psychologists want to stay at, which means you are more likely to keep seeing the same person over time rather than starting again with someone new.",
   },
   {
     n: "III.",
     title: "Access made easy",
-    body: "Clear fees, several funding options, and appointments in person or by telehealth.",
+    body: "Clear fees, several ways to fund your sessions, and appointments in person or by telehealth to fit around your life.",
   },
 ];
 
@@ -24,11 +23,10 @@ export function WhyChoose() {
   return (
     <Section tone="paper" className="py-24 md:py-32 border-t border-rule/60">
       <Container size="wide">
-        <div className="reveal max-w-2xl">
-          <Eyebrow>Why AusCare</Eyebrow>
-          <h2 className="mt-5 display-lg text-ink">
-            A modern practice built around{" "}
-            <span className="serif-italic text-sky-deep">good, accessible care.</span>
+        <div className="reveal">
+          <h2 className="display-lg text-ink text-balance">
+            Why people choose{" "}
+            <span className="serif-italic text-sky-deep">AusCare Psychology.</span>
           </h2>
         </div>
 

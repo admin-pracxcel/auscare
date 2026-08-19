@@ -19,7 +19,7 @@
   --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 
   /* Editorial type scale */
-  --text-display-2xl: clamp(3rem, 6.5vw + 0.5rem, 5.5rem);
+  --text-display-2xl: clamp(3rem, 5vw + 0.5rem, 3.75rem);
   --text-display-xl: clamp(2.5rem, 5vw + 0.25rem, 4.25rem);
   --text-display-lg: clamp(2rem, 3.5vw + 0.25rem, 3rem);
 

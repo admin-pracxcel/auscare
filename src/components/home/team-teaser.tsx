@@ -1,12 +1,24 @@
+import Image from "next/image";
 import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
-import { Eyebrow } from "@/components/primitives/eyebrow";
 import { Button } from "@/components/primitives/button";
 
 const placeholders = [
-  { focus: "Anxiety · Depression · Trauma", availability: "Coming soon" },
-  { focus: "ADHD · Assessments · Adults", availability: "Coming soon" },
-  { focus: "Adolescents · CBT · ACT", availability: "Coming soon" },
+  {
+    image: "/images/team-plate-1.jpg",
+    focus: "Anxiety · Depression · Trauma",
+    availability: "Coming soon",
+  },
+  {
+    image: "/images/team-plate-2.jpg",
+    focus: "ADHD · Assessments · Adults",
+    availability: "Coming soon",
+  },
+  {
+    image: "/images/team-plate-3.jpg",
+    focus: "Adolescents · CBT · ACT",
+    availability: "Coming soon",
+  },
 ];
 
 export function TeamTeaser() {
@@ -15,16 +27,16 @@ export function TeamTeaser() {
       <Container size="wide">
         <div className="reveal grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <Eyebrow>The team</Eyebrow>
-            <h2 className="mt-5 display-lg text-ink">
+            <h2 className="display-lg text-ink">
               The people you would be{" "}
               <span className="serif-italic text-sky-deep">working with.</span>
             </h2>
           </div>
           <p className="lg:col-span-5 text-[1rem] leading-relaxed text-ink-2">
-            The most important part of therapy is who you sit down with. We
-            make it easy to choose the psychologist whose experience suits
-            you.
+            The most important part of therapy is who you sit down with, so
+            we make it easy to choose. Take a moment to meet our
+            psychologists and their areas of focus, then book with the
+            person who feels like the right fit for you.
           </p>
         </div>
 
@@ -34,24 +46,34 @@ export function TeamTeaser() {
               key={i}
               className="group relative overflow-hidden rounded-2xl border border-rule/70 bg-paper"
             >
-              {/* Portrait plate */}
-              <div className="relative aspect-[4/5] bg-gradient-to-b from-mist to-sky-soft/70">
-                <span
-                  aria-hidden
-                  className="absolute left-0 top-0 h-px w-8 bg-dawn transition-all duration-500 group-hover:w-full"
+              {/* Portrait plate — photographic backdrop */}
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <Image
+                  src={p.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-paper/90 to-transparent" />
-                <div className="absolute left-6 top-6 text-[0.68rem] font-medium uppercase tracking-[0.2em] text-ink-3">
-                  Portrait
+                {/* Legibility gradient bottom */}
+                <div
+                  aria-hidden
+                  className="absolute inset-x-0 bottom-0 h-3/5"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(10,29,58,0) 0%, rgba(10,29,58,0.6) 55%, rgba(10,29,58,0.85) 100%)",
+                  }}
+                />
+                {/* Availability chip top-right */}
+                <div className="absolute right-5 top-5 rounded-full bg-paper/90 backdrop-blur px-3 py-1 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-dawn">
+                  {p.availability}
                 </div>
-                <div className="absolute inset-x-6 bottom-6">
-                  <div className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-dawn">
-                    {p.availability}
-                  </div>
-                  <div className="mt-2 text-[1.05rem] leading-snug text-ink">
+                {/* Text overlay */}
+                <div className="absolute inset-x-6 bottom-6 text-paper">
+                  <div className="text-[1.05rem] leading-snug">
                     Psychologist name to be announced
                   </div>
-                  <div className="mt-2 text-[0.85rem] text-ink-2">
+                  <div className="mt-2 text-[0.85rem] text-paper/80">
                     {p.focus}
                   </div>
                 </div>
@@ -62,8 +84,9 @@ export function TeamTeaser() {
 
         <div className="reveal mt-12 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[0.88rem] text-ink-3">
-            Individual profiles publish as clinician contracts are signed —
-            with AHPRA registration numbers, qualifications and areas of focus.
+            Individual profiles publish as clinician contracts are signed,
+            with AHPRA registration numbers, qualifications and areas of
+            focus.
           </p>
           <Button href="/psychologists/" variant="secondary">
             Meet our psychologists

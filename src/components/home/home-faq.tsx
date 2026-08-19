@@ -4,24 +4,23 @@ import * as Accordion from "@radix-ui/react-accordion";
 import { Plus } from "lucide-react";
 import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
-import { Eyebrow } from "@/components/primitives/eyebrow";
 
 const faqs = [
   {
     q: "Do I need a referral to see a psychologist?",
-    a: "No. You can book privately at any time. A Mental Health Care Plan from your GP is only needed to claim a Medicare rebate.",
+    a: "No. You can book privately at any time. A Mental Health Care Plan from your GP is only needed if you want to claim a Medicare rebate.",
   },
   {
     q: "How soon can I be seen?",
-    a: "As a new clinic with genuine availability, we can usually offer an appointment without a long wait.",
+    a: "As a new clinic with genuine availability, we can usually offer you an appointment without a long wait.",
   },
   {
     q: "Do you offer telehealth?",
-    a: "Yes, secure video sessions across Victoria for most services.",
+    a: "Yes. We provide secure video sessions across Victoria for most of our services.",
   },
   {
     q: "How much does it cost?",
-    a: "We keep our fees clear and confirm the exact cost with you before your first appointment, so there are no surprises. See our fees and rebates page for how Medicare, NDIS and private options work.",
+    a: "We keep our fees clear and confirm the exact cost with you before your first appointment, so there are no surprises. Our Fees and Rebates page explains how Medicare, NDIS and private options work.",
   },
 ];
 
@@ -31,15 +30,10 @@ export function HomeFaq() {
       <Container size="wide">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="reveal lg:col-span-4">
-            <Eyebrow>Common questions</Eyebrow>
-            <h2 className="mt-5 display-lg text-ink">
-              What people ask{" "}
-              <span className="serif-italic text-sky-deep">before booking.</span>
+            <h2 className="display-lg text-ink">
+              Common{" "}
+              <span className="serif-italic text-sky-deep">questions.</span>
             </h2>
-            <p className="mt-6 text-[1rem] leading-relaxed text-ink-2">
-              A few of the things we hear most often. If yours isn't covered,
-              a short enquiry is the fastest way to a real answer.
-            </p>
           </div>
 
           <div className="reveal lg:col-span-8">

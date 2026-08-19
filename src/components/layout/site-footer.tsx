@@ -46,9 +46,11 @@ export function SiteFooter() {
           <div>
             <Logo variant="light" className="mb-6" />
             <p className="max-w-sm text-[0.95rem] leading-relaxed text-paper/70">
-              A modern psychology practice in Berwick offering warm,
-              evidence-based care for adults and young people. In person and
-              telehealth across Victoria.
+              AusCare Psychology is a welcoming psychology clinic in Berwick,
+              supporting adults and young people across the City of Casey
+              with evidence-based care. We offer appointments in person and
+              by telehealth across Victoria, with Medicare, NDIS and private
+              options.
             </p>
             <div className="mt-8 space-y-1.5 text-[0.9rem] text-paper/75">
               {site.addressLines.map((line) => (
