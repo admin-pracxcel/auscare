@@ -1,0 +1,134 @@
+import Link from "next/link";
+import { site } from "@/lib/site";
+import { Logo } from "@/components/primitives/logo";
+import { Container } from "@/components/primitives/container";
+import { Horizon } from "@/components/primitives/horizon";
+
+const columns = [
+  {
+    heading: "Services",
+    links: [
+      { label: "Anxiety therapy", href: "/services/anxiety-therapy/" },
+      { label: "Depression counselling", href: "/services/depression-counselling/" },
+      { label: "Trauma therapy & EMDR", href: "/services/trauma-therapy/" },
+      { label: "Counselling", href: "/services/counselling/" },
+      { label: "Couples counselling", href: "/services/couples-counselling/" },
+      { label: "Telehealth psychology", href: "/services/telehealth-psychology/" },
+    ],
+  },
+  {
+    heading: "Assessments",
+    links: [
+      { label: "ADHD assessment", href: "/assessments/adhd-assessment/" },
+      { label: "Autism assessment", href: "/assessments/autism-assessment/" },
+      { label: "Cognitive assessment", href: "/assessments/cognitive-assessment/" },
+    ],
+  },
+  {
+    heading: "Practice",
+    links: [
+      { label: "About", href: "/about/" },
+      { label: "Psychologists", href: "/psychologists/" },
+      { label: "Fees & rebates", href: "/medicare-ndis-rebates/" },
+      { label: "For GPs", href: "/for-gps/" },
+      { label: "FAQs", href: "/faqs/" },
+      { label: "Contact", href: "/contact/" },
+    ],
+  },
+];
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-ink text-paper">
+      <Container size="wide" className="pt-20 pb-8">
+        {/* Top band */}
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr] lg:gap-16">
+          <div>
+            <Logo variant="light" className="mb-6" />
+            <p className="max-w-sm text-[0.95rem] leading-relaxed text-paper/70">
+              A modern psychology practice in Berwick offering warm,
+              evidence-based care for adults and young people. In person and
+              telehealth across Victoria.
+            </p>
+            <div className="mt-8 space-y-1.5 text-[0.9rem] text-paper/75">
+              {site.addressLines.map((line) => (
+                <div key={line}>{line}</div>
+              ))}
+              <div className="pt-2">
+                <a
+                  href={site.phoneHref}
+                  className="text-paper hover:text-dawn transition-colors"
+                >
+                  {site.phoneDisplay}
+                </a>
+              </div>
+              <div>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="text-paper hover:text-dawn transition-colors"
+                >
+                  {site.email}
+                </a>
+              </div>
+              <div className="pt-1 text-paper/60">{site.hours}</div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-10 md:grid-cols-3">
+            {columns.map((col) => (
+              <div key={col.heading}>
+                <h4 className="mb-5 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-paper/50">
+                  {col.heading}
+                </h4>
+                <ul className="space-y-3">
+                  {col.links.map((l) => (
+                    <li key={l.href}>
+                      <Link
+                        href={l.href}
+                        className="text-[0.92rem] text-paper/80 hover:text-paper transition-colors"
+                      >
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <Horizon tone="paper" className="mt-16 mb-10 w-full" />
+
+        {/* Acknowledgement of Country */}
+        <div className="grid gap-6 lg:grid-cols-[auto_1fr] lg:gap-10">
+          <div className="text-[0.72rem] font-medium uppercase tracking-[0.18em] text-dawn">
+            Acknowledgement of Country
+          </div>
+          <p className="max-w-2xl text-[0.9rem] leading-relaxed text-paper/75">
+            {site.acknowledgement}
+          </p>
+        </div>
+
+        <Horizon tone="paper" className="mt-10 mb-6 w-full" />
+
+        {/* Compliance row */}
+        <div className="flex flex-col-reverse gap-4 md:flex-row md:items-center md:justify-between">
+          <p className="text-[0.8rem] text-paper/55">
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.8rem]">
+            <Link href="/privacy-policy/" className="text-paper/70 hover:text-paper">
+              Privacy
+            </Link>
+            <Link href="/complaints/" className="text-paper/70 hover:text-paper">
+              Complaints
+            </Link>
+            <Link href="/terms/" className="text-paper/70 hover:text-paper">
+              Terms
+            </Link>
+          </div>
+        </div>
+      </Container>
+    </footer>
+  );
+}
