@@ -1,52 +1,45 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
-import {
-  Waves,
-  CloudDrizzle,
-  Sunrise,
-  Focus,
-  MessagesSquare,
-  MonitorSmartphone,
-  ArrowUpRight,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const starts = [
   {
     title: "Anxiety & worry",
     body: "Help for constant worry, panic and social anxiety.",
     href: "/services/anxiety-therapy/",
-    Icon: Waves,
+    image: "/images/concern-anxiety.jpg",
   },
   {
     title: "Depression & low mood",
     body: "Support when things have felt heavy or flat.",
     href: "/services/depression-counselling/",
-    Icon: CloudDrizzle,
+    image: "/images/concern-depression.jpg",
   },
   {
     title: "Trauma & EMDR",
     body: "Gentle work for the effects of difficult experiences.",
     href: "/services/trauma-therapy/",
-    Icon: Sunrise,
+    image: "/images/concern-trauma.jpg",
   },
   {
     title: "ADHD assessment",
     body: "Clarity on focus, attention and organisation.",
     href: "/assessments/adhd-assessment/",
-    Icon: Focus,
+    image: "/images/concern-adhd.jpg",
   },
   {
     title: "Counselling",
     body: "A space to talk through stress, change and grief.",
     href: "/services/counselling/",
-    Icon: MessagesSquare,
+    image: "/images/concern-counselling.jpg",
   },
   {
     title: "Telehealth",
     body: "The same care, from wherever you are in Victoria.",
     href: "/services/telehealth-psychology/",
-    Icon: MonitorSmartphone,
+    image: "/images/concern-telehealth.jpg",
   },
 ];
 
@@ -70,39 +63,38 @@ export function WhereToStart() {
         </div>
 
         <ul
-          className="reveal mt-16 grid gap-px overflow-hidden rounded-2xl border border-rule/60 bg-rule/60 md:grid-cols-2 lg:grid-cols-3"
+          className="reveal mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
           style={{ ["--reveal-delay" as string]: "80ms" }}
         >
-          {starts.map(({ title, body, href, Icon }, i) => (
-            <li key={href} className="group bg-paper">
+          {starts.map(({ title, body, href, image }) => (
+            <li key={href}>
               <Link
                 href={href}
-                className="relative flex h-full flex-col justify-between gap-10 p-8 md:p-10 hover:bg-mist/60 transition-colors duration-300"
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-rule/70 bg-paper transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-30px_rgba(10,29,58,0.35)]"
               >
-                {/* Horizon appears on hover */}
-                <span
-                  aria-hidden
-                  className="absolute left-0 top-0 h-px w-0 bg-dawn transition-all duration-500 group-hover:w-full"
-                />
-                <div className="flex items-start justify-between">
-                  <Icon
-                    className="h-6 w-6 text-ink-2"
-                    strokeWidth={1.5}
-                    aria-hidden
+                {/* Image */}
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image
+                    src={image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.05]"
                   />
-                  <span className="text-[0.7rem] font-medium uppercase tracking-[0.18em] text-ink-3">
-                    0{i + 1}
-                  </span>
                 </div>
-                <div>
+
+                {/* Text */}
+                <div className="flex flex-1 flex-col p-7 md:p-8">
                   <h3 className="text-[1.22rem] font-medium text-ink">
                     {title}
                   </h3>
                   <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-2">
                     {body}
                   </p>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-[0.85rem] font-medium text-sky-deep">
-                    Learn more
+                  <span className="mt-auto pt-6 inline-flex items-center gap-1.5 text-[0.85rem] font-medium text-sky-deep">
+                    <span className="border-b border-current pb-0.5">
+                      Learn more
+                    </span>
                     <ArrowUpRight
                       className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       strokeWidth={1.75}

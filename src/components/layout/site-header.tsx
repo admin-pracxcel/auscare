@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
 import { Logo } from "@/components/primitives/logo";
 import { Button } from "@/components/primitives/button";
@@ -9,11 +10,13 @@ import { primaryNav, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 6);
+    const onScroll = () => setScrolled(window.scrollY > 60);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -26,24 +29,34 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  // "Over hero" — transparent header with light text — only on home, only near the top
+  const overHero = isHome && !scrolled && !open;
+
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 transition-[background,border-color,backdrop-filter] duration-300",
-        scrolled
-          ? "bg-paper/85 backdrop-blur-md border-b border-rule/60"
-          : "bg-transparent border-b border-transparent",
+        "sticky top-0 z-40 transition-[background,border-color,backdrop-filter,color] duration-300",
+        open
+          ? "bg-paper border-b border-rule/60 text-ink"
+          : overHero
+            ? "bg-transparent border-b border-transparent text-paper"
+            : "bg-paper/85 backdrop-blur-md border-b border-rule/60 text-ink",
       )}
     >
       <div className="mx-auto flex h-16 md:h-20 w-full max-w-7xl items-center justify-between gap-6 px-6 md:px-10">
-        <Logo />
+        <Logo variant={overHero ? "light" : "dark"} />
 
         <nav aria-label="Primary" className="hidden lg:flex items-center gap-8">
           {primaryNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="group relative text-[0.92rem] text-ink-2 hover:text-ink transition-colors"
+              className={cn(
+                "group relative text-[0.92rem] transition-colors",
+                overHero
+                  ? "text-paper/85 hover:text-paper"
+                  : "text-ink-2 hover:text-ink",
+              )}
             >
               <span>{item.label}</span>
               <span
@@ -57,12 +70,22 @@ export function SiteHeader() {
         <div className="hidden md:flex items-center gap-3">
           <a
             href={site.phoneHref}
-            className="hidden xl:inline-flex items-center gap-2 text-[0.9rem] text-ink-2 hover:text-ink transition-colors"
+            className={cn(
+              "hidden xl:inline-flex items-center gap-2 text-[0.9rem] transition-colors",
+              overHero
+                ? "text-paper/85 hover:text-paper"
+                : "text-ink-2 hover:text-ink",
+            )}
           >
             <Phone className="h-4 w-4" strokeWidth={1.75} />
             <span>{site.phoneDisplay}</span>
           </a>
-          <Button href={site.bookingUrl} size="sm" showArrow>
+          <Button
+            href={site.bookingUrl}
+            size="sm"
+            showArrow
+            variant={overHero ? "onInk" : "primary"}
+          >
             Book
           </Button>
         </div>
@@ -72,7 +95,10 @@ export function SiteHeader() {
           aria-label="Open menu"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="lg:hidden inline-flex h-10 w-10 items-center justify-center text-ink"
+          className={cn(
+            "lg:hidden inline-flex h-10 w-10 items-center justify-center",
+            overHero ? "text-paper" : "text-ink",
+          )}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>

@@ -32,64 +32,18 @@ export function TelehealthBand() {
           </div>
 
           <div className="reveal lg:col-span-5">
-            <TelehealthVisual />
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-rule/70 shadow-[0_18px_50px_-24px_rgba(10,29,58,0.30)]">
+              <Image
+                src="/images/telehealth.webp"
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 40vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </Container>
     </Section>
-  );
-}
-
-function TelehealthVisual() {
-  return (
-    <div className="relative">
-      {/* Ambient sky glow behind window */}
-      <div
-        aria-hidden
-        className="absolute -inset-6 rounded-[32px] opacity-70"
-        style={{
-          background:
-            "radial-gradient(60% 60% at 60% 40%, rgba(83,153,254,0.22), rgba(83,153,254,0) 70%)",
-        }}
-      />
-      {/* Video window */}
-      <div className="relative overflow-hidden rounded-[20px] border border-rule/70 bg-paper shadow-[0_18px_50px_-24px_rgba(10,29,58,0.35)]">
-        <div className="flex items-center gap-2 border-b border-rule/60 px-4 py-3">
-          <span className="h-2 w-2 rounded-full bg-rule" />
-          <span className="h-2 w-2 rounded-full bg-rule" />
-          <span className="h-2 w-2 rounded-full bg-rule" />
-          <span className="ml-3 text-[0.68rem] font-medium uppercase tracking-[0.18em] text-ink-3">
-            Secure video · Ends 3:45pm
-          </span>
-        </div>
-        <div className="relative aspect-[4/3]">
-          <Image
-            src="/images/telehealth-scene.jpg"
-            alt=""
-            fill
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover"
-          />
-          {/* Subtle cool wash */}
-          <div
-            aria-hidden
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(10,29,58,0.0) 60%, rgba(10,29,58,0.35) 100%)",
-            }}
-          />
-          {/* Corner label */}
-          <div className="absolute left-5 bottom-5 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-paper">
-            In session
-          </div>
-          {/* Small "connected" indicator */}
-          <div className="absolute right-5 top-5 flex items-center gap-2 rounded-full bg-paper/85 px-3 py-1 text-[0.7rem] font-medium text-ink backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Connected
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }

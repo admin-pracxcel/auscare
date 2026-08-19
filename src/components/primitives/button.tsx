@@ -17,6 +17,8 @@ const button = cva(
           "bg-transparent text-ink hover:text-sky-deep [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-0.5 hover:[&_svg]:-translate-y-0.5",
         onInk:
           "bg-paper text-ink hover:bg-sky-soft [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-0.5 hover:[&_svg]:-translate-y-0.5",
+        secondaryLight:
+          "bg-transparent text-paper border border-paper/40 hover:border-paper hover:bg-paper/10",
       },
       size: {
         md: "h-12 px-6 text-[0.95rem] rounded-full",

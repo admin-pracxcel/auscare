@@ -1,6 +1,8 @@
 import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
 import { Horizon } from "@/components/primitives/horizon";
+import { Button } from "@/components/primitives/button";
+import { site } from "@/lib/site";
 
 export function InclusivityBand() {
   return (
@@ -21,6 +23,11 @@ export function InclusivityBand() {
             cultures, faiths, abilities, gender identities and sexual
             orientations. Whoever you are, you belong here.
           </p>
+          <div className="mt-10 flex justify-center">
+            <Button href={site.bookingUrl} size="lg" showArrow>
+              Book an appointment
+            </Button>
+          </div>
         </div>
       </Container>
     </Section>

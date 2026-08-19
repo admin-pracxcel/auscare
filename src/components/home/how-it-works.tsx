@@ -1,5 +1,8 @@
+import Image from "next/image";
 import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
+import { Button } from "@/components/primitives/button";
+import { site } from "@/lib/site";
 
 const steps = [
   {
@@ -23,50 +26,58 @@ export function HowItWorks() {
   return (
     <Section tone="paper" className="py-24 md:py-32">
       <Container size="wide">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="reveal lg:col-span-4">
-            <h2 className="display-lg text-ink">
-              Getting started is{" "}
-              <span className="serif-italic text-sky-deep">simple.</span>
-            </h2>
-            <p className="mt-6 text-[1.02rem] leading-relaxed text-ink-2">
-              You do not need a referral to book privately. A Mental Health
-              Care Plan from your GP is only needed if you would like to
-              claim a Medicare rebate.
-            </p>
+        {/* Header */}
+        <div className="reveal max-w-3xl">
+          <h2 className="display-lg text-ink">
+            Getting started is{" "}
+            <span className="serif-italic text-sky-deep">simple.</span>
+          </h2>
+          <p className="mt-6 text-[1.05rem] leading-relaxed text-ink-2">
+            You do not need a referral to book privately. A Mental Health
+            Care Plan from your GP is only needed if you would like to claim
+            a Medicare rebate.
+          </p>
+        </div>
+
+        {/* Two-column: image + steps */}
+        <div className="mt-14 grid gap-8 md:mt-16 md:grid-cols-2 md:gap-14 md:items-stretch">
+          <div className="reveal relative aspect-[4/5] overflow-hidden rounded-2xl border border-rule/60 md:aspect-auto md:min-h-[560px]">
+            <Image
+              src="/images/getting-started.jpg"
+              alt=""
+              fill
+              sizes="(min-width: 768px) 45vw, 100vw"
+              className="object-cover"
+            />
           </div>
 
-          <ol className="reveal lg:col-span-8">
-            {steps.map((s, i) => (
-              <li key={s.n} className="relative pl-10 pb-12 last:pb-0 md:pl-14">
-                {/* Connecting line to next step, only between steps */}
-                {i < steps.length - 1 && (
-                  <span
-                    aria-hidden
-                    className="absolute left-[7px] top-6 bottom-0 w-px bg-rule/80 md:left-[9px] md:top-8"
-                  />
-                )}
-                {/* Node */}
-                <span
-                  aria-hidden
-                  className="absolute left-0 top-2 flex h-[15px] w-[15px] items-center justify-center rounded-full bg-paper ring-1 ring-ink/25 md:h-[19px] md:w-[19px]"
+          <div className="reveal flex flex-col justify-center">
+            <ol className="divide-y divide-rule/70">
+              {steps.map((s) => (
+                <li
+                  key={s.n}
+                  className="group flex items-start gap-5 py-7 first:pt-0 md:py-8"
                 >
-                  <span className="h-1.5 w-1.5 rounded-full bg-dawn" />
-                </span>
-                <div className="flex items-baseline gap-4">
-                  <span className="text-[0.72rem] font-medium uppercase tracking-[0.22em] text-ink-3">
-                    Step {s.n}
+                  <span className="mt-0.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-dawn-soft text-dawn text-[0.85rem] font-medium tabular-nums transition-colors duration-300 group-hover:bg-dawn group-hover:text-paper">
+                    {s.n}
                   </span>
-                </div>
-                <h3 className="mt-2 text-[1.4rem] md:text-[1.6rem] leading-tight text-ink">
-                  {s.title}
-                </h3>
-                <p className="mt-3 max-w-lg text-[1rem] leading-relaxed text-ink-2">
-                  {s.body}
-                </p>
-              </li>
-            ))}
-          </ol>
+                  <div>
+                    <h3 className="text-[1.25rem] md:text-[1.35rem] font-medium text-ink leading-tight">
+                      {s.title}
+                    </h3>
+                    <p className="mt-2 text-[0.98rem] leading-relaxed text-ink-2 max-w-md">
+                      {s.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-8">
+              <Button href={site.bookingUrl} size="lg" showArrow>
+                Book an appointment
+              </Button>
+            </div>
+          </div>
         </div>
       </Container>
     </Section>

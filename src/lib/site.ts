@@ -23,11 +23,3 @@ export const primaryNav = [
   { label: "Fees & Rebates", href: "/medicare-ndis-rebates/" },
   { label: "Contact", href: "/contact/" },
 ] as const;
-
-export const globalTrust = [
-  "Registered psychologists",
-  "Medicare rebates",
-  "NDIS welcome",
-  "Telehealth across Victoria",
-  "Appointments available now",
-] as const;
