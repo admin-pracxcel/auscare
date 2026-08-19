@@ -22,7 +22,7 @@ const facts: Fact[] = [
     Icon: Award,
   },
   {
-    kicker: "Delivered",
+    kicker: "Practising",
     body: "In person in Berwick and by telehealth across Victoria",
     Icon: MapPin,
   },
