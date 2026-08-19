@@ -9,14 +9,21 @@ export function ServiceFormat({
   emphasis,
   body,
   showBookButton = false,
+  tone = "mist",
+  borderTop = false,
 }: {
   heading: string;
   emphasis: string;
   body: string;
   showBookButton?: boolean;
+  tone?: "paper" | "mist";
+  borderTop?: boolean;
 }) {
   return (
-    <Section tone="mist" className="py-20 md:py-24">
+    <Section
+      tone={tone}
+      className={`py-20 md:py-24 ${borderTop ? "border-t border-rule/60" : ""}`}
+    >
       <Container size="wide">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16 lg:items-center">
           <div className="reveal lg:col-span-5">

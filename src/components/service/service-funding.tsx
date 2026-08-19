@@ -49,15 +49,21 @@ export function ServiceFunding({
   heading,
   emphasis,
   body,
+  tone = "paper",
+  borderTop = true,
 }: {
   heading: string;
   emphasis: string;
   body: string;
+  tone?: "paper" | "mist";
+  borderTop?: boolean;
 }) {
   return (
     <Section
-      tone="paper"
-      className="relative overflow-hidden py-24 md:py-32 border-t border-rule/60"
+      tone={tone}
+      className={`relative overflow-hidden py-24 md:py-32 ${
+        borderTop && tone === "paper" ? "border-t border-rule/60" : ""
+      }`}
     >
       <div
         aria-hidden

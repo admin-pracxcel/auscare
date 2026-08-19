@@ -33,7 +33,6 @@ const columns = [
       { label: "Adults", href: "/adult-psychology-berwick/" },
       { label: "Teenagers", href: "/teenage-psychologist-berwick/" },
       { label: "Children", href: "/child-psychologist-berwick/" },
-      { label: "Locations", href: "/locations/berwick/" },
     ],
   },
   {
@@ -44,10 +43,11 @@ const columns = [
       { label: "Fees & rebates", href: "/medicare-ndis-rebates/" },
       { label: "Mental Health Care Plan", href: "/medicare-mental-health-care-plan/" },
       { label: "NDIS psychology", href: "/ndis-psychology/" },
-      { label: "For GPs", href: "/for-gps/" },
-      { label: "Resources", href: "/resources/" },
       { label: "FAQs", href: "/faqs/" },
       { label: "Contact", href: "/contact/" },
+      { label: "Privacy", href: "/privacy-policy/" },
+      { label: "Complaints", href: "/complaints/" },
+      { label: "Terms", href: "/terms/" },
     ],
   },
 ];
@@ -129,21 +129,21 @@ export function SiteFooter() {
         <Horizon tone="paper" className="mt-10 mb-6 w-full" />
 
         {/* Compliance row */}
-        <div className="flex flex-col-reverse gap-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <p className="text-[0.8rem] text-paper/55">
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.8rem]">
-            <Link href="/privacy-policy/" className="text-paper/70 hover:text-paper">
-              Privacy
-            </Link>
-            <Link href="/complaints/" className="text-paper/70 hover:text-paper">
-              Complaints
-            </Link>
-            <Link href="/terms/" className="text-paper/70 hover:text-paper">
-              Terms
-            </Link>
-          </div>
+          <p className="text-[0.78rem] text-paper/50">
+            Web Design & Digital Marketing by{" "}
+            <a
+              href="https://pracxcel.com.au"
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              className="text-paper/70 hover:text-dawn transition-colors"
+            >
+              Pracxcel
+            </a>
+          </p>
         </div>
       </Container>
     </footer>

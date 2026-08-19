@@ -11,6 +11,8 @@ export function AudienceSigns({
   items,
   followup,
   showBookButton = false,
+  tone = "mist",
+  borderTop = false,
 }: {
   heading: string;
   emphasis: string;
@@ -18,9 +20,14 @@ export function AudienceSigns({
   items: string[];
   followup?: string;
   showBookButton?: boolean;
+  tone?: "paper" | "mist";
+  borderTop?: boolean;
 }) {
   return (
-    <Section tone="mist" className="py-24 md:py-32">
+    <Section
+      tone={tone}
+      className={`py-24 md:py-32 ${borderTop ? "border-t border-rule/60" : ""}`}
+    >
       <Container size="wide">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="reveal lg:col-span-5">
