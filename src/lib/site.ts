@@ -38,6 +38,8 @@ export const primaryNav: readonly NavItem[] = [
         ],
       },
       { label: "FAQs", href: "/faqs/" },
+      { label: "Resources", href: "/resources/" },
+      { label: "For GPs & referrers", href: "/for-gps/" },
     ],
   },
   {

@@ -44,12 +44,20 @@ const columns = [
       { label: "Mental Health Care Plan", href: "/medicare-mental-health-care-plan/" },
       { label: "NDIS psychology", href: "/ndis-psychology/" },
       { label: "FAQs", href: "/faqs/" },
+      { label: "Resources", href: "/resources/" },
+      { label: "For GPs & referrers", href: "/for-gps/" },
       { label: "Contact", href: "/contact/" },
       { label: "Privacy", href: "/privacy-policy/" },
       { label: "Complaints", href: "/complaints/" },
       { label: "Terms", href: "/terms/" },
     ],
   },
+];
+
+const locations = [
+  { label: "Berwick clinic", href: "/locations/berwick/" },
+  { label: "Cranbourne", href: "/locations/cranbourne/" },
+  { label: "Narre Warren", href: "/locations/narre-warren/" },
 ];
 
 export function SiteFooter() {
@@ -109,6 +117,26 @@ export function SiteFooter() {
                     </li>
                   ))}
                 </ul>
+
+                {col.heading === "Who we help" && (
+                  <div className="mt-10">
+                    <h4 className="mb-5 text-[0.72rem] font-medium uppercase tracking-[0.18em] text-paper/50">
+                      Locations
+                    </h4>
+                    <ul className="space-y-3">
+                      {locations.map((l) => (
+                        <li key={l.href}>
+                          <Link
+                            href={l.href}
+                            className="text-[0.92rem] text-paper/80 hover:text-paper transition-colors"
+                          >
+                            {l.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             ))}
           </div>

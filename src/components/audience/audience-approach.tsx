@@ -26,14 +26,21 @@ export function AudienceApproach({
   emphasis,
   intro,
   values,
+  tone = "paper",
+  borderTop = true,
 }: {
   heading: string;
   emphasis: string;
   intro?: string;
   values: ApproachValue[];
+  tone?: "paper" | "mist";
+  borderTop?: boolean;
 }) {
   return (
-    <Section tone="paper" className="py-24 md:py-32 border-t border-rule/60">
+    <Section
+      tone={tone}
+      className={`py-24 md:py-32 ${borderTop ? "border-t border-rule/60" : ""}`}
+    >
       <Container size="wide">
         <div className="reveal max-w-2xl">
           <h2 className="display-lg text-ink text-balance">

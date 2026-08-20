@@ -7,15 +7,19 @@ import type { Cta } from "./audience-hero";
 export function AudienceCta({
   heading,
   emphasis,
+  intro,
   ctas,
+  tone = "paper",
 }: {
   heading: string;
   emphasis: string;
+  intro?: string;
   ctas: Cta[];
+  tone?: "paper" | "mist";
 }) {
   return (
     <Section
-      tone="paper"
+      tone={tone}
       className="relative overflow-hidden py-24 md:py-32 border-t border-rule/60"
     >
       <div
@@ -34,6 +38,12 @@ export function AudienceCta({
             {heading}{" "}
             <span className="serif-italic text-sky-deep">{emphasis}</span>
           </h2>
+
+          {intro && (
+            <p className="mt-6 text-[1.05rem] leading-relaxed text-ink-2">
+              {intro}
+            </p>
+          )}
 
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
             {ctas.map((cta, i) => (
