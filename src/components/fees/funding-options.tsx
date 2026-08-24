@@ -29,7 +29,7 @@ const options: Option[] = [
   },
   {
     label: "NDIS participants",
-    body: "We welcome NDIS participants whose plans include psychology. We work with self-managed and plan-managed participants, and are not currently set up for agency-managed (NDIA-managed) plans. Our NDIS psychology page explains what we offer and how to get started.",
+    body: "We welcome NDIS participants whose plans include psychology. We work with self-managed and plan-managed participants — agency-managed (NDIA-managed) plans are not covered. Our NDIS psychology page explains what we offer and how to get started.",
     Icon: HeartHandshake,
     accent: "dawn",
     linkLabel: "NDIS psychology",

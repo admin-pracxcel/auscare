@@ -99,8 +99,8 @@ export default function FaqsPage() {
             a: (
               <>
                 Yes. We work with self-managed and plan-managed
-                participants whose plans include psychology. We are not
-                currently set up for agency-managed (NDIA-managed) plans.
+                participants whose plans include psychology.
+                Agency-managed (NDIA-managed) plans are not covered.
                 Our{" "}
                 <Link
                   href="/ndis-psychology/"
