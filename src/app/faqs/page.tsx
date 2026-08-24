@@ -98,7 +98,10 @@ export default function FaqsPage() {
             q: "Do you see NDIS clients?",
             a: (
               <>
-                Yes, we welcome NDIS participants. Our{" "}
+                Yes. We work with self-managed and plan-managed
+                participants whose plans include psychology. We are not
+                currently set up for agency-managed (NDIA-managed) plans.
+                Our{" "}
                 <Link
                   href="/ndis-psychology/"
                   className="text-sky-deep underline underline-offset-2 hover:text-ink"

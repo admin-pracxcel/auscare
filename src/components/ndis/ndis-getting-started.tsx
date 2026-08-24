@@ -11,7 +11,7 @@ const steps = [
   {
     n: "02",
     title: "We confirm we can invoice your plan",
-    body: "We support NDIS participants across the plan management types we accept.",
+    body: "We work with self-managed and plan-managed participants. We are not currently set up for agency-managed (NDIA-managed) plans.",
   },
   {
     n: "03",

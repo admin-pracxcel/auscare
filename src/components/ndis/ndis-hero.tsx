@@ -46,6 +46,13 @@ export function NdisHero() {
             simple as possible.
           </p>
 
+          <p className="reveal mx-auto mt-5 max-w-2xl text-[0.98rem] leading-relaxed text-ink-3">
+            We accept <span className="text-ink font-medium">self-managed</span>{" "}
+            and <span className="text-ink font-medium">plan-managed</span>{" "}
+            participants. We are not currently set up for
+            agency-managed (NDIA-managed) plans.
+          </p>
+
           <div className="reveal mt-10 flex flex-col sm:flex-row gap-3 justify-center">
             <Button href="/contact/" size="lg" showArrow>
               Enquire as an NDIS participant
